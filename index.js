@@ -13,42 +13,12 @@
 
 import express from "express";
 import { dbConnect } from "./config/db.js";
-import Tarea from "./models/tarea.js";
+import tareaRouter from "./routes/tareas.routes.js";
 
 const app = express();
 const port = 3000;
 app.use(express.json()); //middleware
-
-app.get("/", (req, res) => {
-  //request (lo que envia el cliente), response (lo que responde el servidor)
-  res.send("Hola Bienvenidos al Backend!");
-});
-
-app.post("/api/tarea", (req, res) => {
-  //request (lo que envia el cliente), response (lo que responde el servidor)
-  const { title, description } = req.body;
-
-  if (!title || !description) {
-    return res.status(400).json({
-      ok: false,
-      message: "Alguno de los datos obligatorios está faltando",
-    });
-  }
-
-  res.json({
-    ok: true,
-  });
-});
-
-app.put("/:id", (req, res) => {
-  //request (lo que envia el cliente), response (lo que responde el servidor)
-  res.send("PUT method");
-});
-
-app.delete("/:id", (req, res) => {
-  //request (lo que envia el cliente), response (lo que responde el servidor)
-  res.send("DELETE method");
-});
+app.use("/api/tarea", tareaRouter);
 
 await dbConnect();
 
